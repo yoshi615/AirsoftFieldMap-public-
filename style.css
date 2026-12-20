@@ -45,7 +45,8 @@ body { font-family: sans-serif; }
 .options-filter-panel{ position:absolute; top: 10px; left: 10px; z-index: 9999; background: #fff; padding: 8px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); width: 200px; }
 .options-filter-panel.collapsed { display: none !important; }
 .options-filter-panel { box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; }
-#share-button { align-self: flex-start; margin: 2px 0; padding: 5px 12px; font-size: 13px; }
+.option-action-buttons { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4px; width: 100%; }
+.option-action-buttons button { width: 100%; min-width: 0; margin: 2px 0; padding: 5px 4px; font-size: 13px; white-space: nowrap; box-sizing: border-box; }
 .type-filter { font-size:12px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; flex-wrap:nowrap; }
 .switch { position:relative; display:inline-block; width:40px; height:22px; vertical-align:middle; }
 .switch input { display:none; }
@@ -82,6 +83,20 @@ button.share-popup-copy:hover { background: #f8f9fa; color: #333; transform: non
 .share-popup-copy:active::after { background: #005fc7; }
 .share-popup-status { min-height: 1.5em; margin: 8px 0 16px; color: #444; font-size: 13px; }
 .share-popup-close { display: block; margin: 0 auto; padding: 9px 24px; }
+.opinion-popup-overlay { position: fixed; inset: 0; z-index: 11000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, 0.55); }
+.opinion-popup { width: min(460px, 100%); padding: 24px; background: #fff; border-radius: 10px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3); box-sizing: border-box; }
+.opinion-popup h2 { margin: 0 0 16px; font-size: 22px; color: #333; }
+.opinion-popup-sender-label, .opinion-popup-message-label { display: block; margin: 12px 0 6px; color: #333; font-size: 14px; }
+.opinion-popup-sender, .opinion-popup-message { width: 100%; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; padding: 8px; font: inherit; color: #333; background: #fff; }
+.opinion-popup-message { resize: vertical; min-height: 120px; }
+.opinion-popup-status { min-height: 1.5em; margin: 8px 0 16px; color: #444; font-size: 13px; }
+.opinion-popup-send, .opinion-popup-close { border: none; border-radius: 6px; background: #007bff; color: #fff; cursor: pointer; font-size: 15px; padding: 9px 24px; }
+.opinion-popup-send { display: block; width: 100%; margin-bottom: 8px; }
+.opinion-popup-close { display: block; margin: 0 auto; }
+.opinion-popup-send:hover, .opinion-popup-close:hover { background: #005fc7; }
+.app-toast { position: fixed; z-index: 12000; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px); padding: 14px 20px; border-radius: 12px; background: #323232; color: #fff; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3); font-size: 15px; line-height: 1.4; opacity: 0; transform: translate(-50%, 16px); transition: opacity 0.2s ease, transform 0.2s ease; pointer-events: none; box-sizing: border-box; }
+.app-toast::before { content: "\2713"; color: #7ee787; font-weight: bold; }
+.app-toast-visible { opacity: 1; transform: translate(-50%, 0); }
 .lunch-filter-panel { position: static; top: auto; right: auto; z-index: 9999; background: transparent; padding: 0; border-radius: 6px; box-shadow: none; width: auto; margin-top: 8px; }
 
 /* =========================
