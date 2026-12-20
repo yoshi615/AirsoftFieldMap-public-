@@ -1,6 +1,6 @@
 (() => {
     const message = `
-このアプリ内に表記している参加料金・フィールドマップは古い情報の場合がございます。、
+このアプリ内に表記している参加料金・フィールドマップは古い情報の場合がございます。
 ここでの情報は参考程度に、最新の情報は各施設の公式サイトをご確認ください。`;
 
     function showStartupPopup() {
@@ -68,7 +68,7 @@
         const link = document.createElement('input');
         link.type = 'text';
         link.className = 'share-popup-link';
-        link.value = 'https://81yoshi.github.io/AirsoftFieldMap/';
+        link.value = 'https://yoshi615.github.io/AirsoftFieldMap-public-/';
         link.readOnly = true;
         link.setAttribute('aria-label', '共有リンク');
 

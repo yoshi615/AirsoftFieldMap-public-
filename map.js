@@ -47,6 +47,7 @@ function init() {
 	let lastActiveMarkerIndex = null;
 	let currentLocationMarker = null;
 	let currentLocationPrefecture = null;
+	let hasReceivedLocation = false;
 	let expandedPrefectures = new Set();
 	const defaultMapView = { center: [139.98886293394258, 35.853556991089334], zoom: 8.7 };
 	const typeFilter = new TypeFilter();	
@@ -243,41 +244,40 @@ function init() {
 				return;
 			}
 
-			navigator.geolocation.getCurrentPosition(
+			navigator.geolocation.watchPosition(
 				function(position) {
 					const lat = position.coords.latitude;
 					const lon = position.coords.longitude;
-
 					currentLocationPrefecture = getCurrentLocationPrefecture(lat, lon);
 
 					if (currentLocationMarker) {
-						currentLocationMarker.remove();
+						currentLocationMarker.setLngLat([lon, lat]);
+					} else {
+						const currentLocationImg = document.createElement('img');
+						currentLocationImg.src = 'images/cp_blue2.png';
+						currentLocationImg.className = 'current-location-marker';
+						currentLocationImg.style.cursor = 'pointer';
+						currentLocationImg.title = '現在地';
+						currentLocationMarker = new maplibregl.Marker({
+							element: currentLocationImg,
+							anchor: 'center'
+						})
+							.setLngLat([lon, lat])
+							.addTo(map);
 					}
 
-					const currentLocationImg = document.createElement('img');
-					currentLocationImg.src = 'images/cp_blue2.png';
-					currentLocationImg.className = 'current-location-marker';
-					currentLocationImg.style.cursor = 'pointer';
-					currentLocationImg.title = '現在地';
-					currentLocationMarker = new maplibregl.Marker({ 
-						element: currentLocationImg, 
-						anchor: 'center' 
-					})
-						.setLngLat([lon, lat])
-						.addTo(map);
-
-					console.log('現在地を表示しました:', lat, lon, '都道府県:', currentLocationPrefecture);
-
-					showMarkerList(allRows);
+					if (!hasReceivedLocation) {
+						hasReceivedLocation = true;
+						showMarkerList(allRows);
+					}
 				},
 				function(error) {
-					console.log('位置情報の取得に失敗しました:', error.message);
-					showMarkerList(allRows);
+					console.error('位置情報の取得に失敗しました:', error.message);
 				},
 				{
 					enableHighAccuracy: true,
 					timeout: 10000,
-					maximumAge: 300000
+					maximumAge: 0
 				}
 			);
 		}

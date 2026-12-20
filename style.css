@@ -20,10 +20,11 @@ body { font-family: sans-serif; }
 .prev-btn:hover, .next-btn:hover { background-color: rgba(0, 0, 0, 0.9); transform: translateY(-50%) scale(1.1); }
 .prev-btn:active, .next-btn:active { transform: translateY(-50%) scale(0.95); }
 .slide-counter { text-align: center; margin-top: 8px; font-size: 14px; color: #666; font-weight: 500; }
+.field-photos, .slideshow-image { aspect-ratio: 4 / 3; height: auto; display: block; background: #fff; object-fit: contain; object-position: center; }
 .image-modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100vw; height: 100vh; background-color: rgba(128, 128, 128, 0.9); opacity: 0; transition: opacity 0.3s ease; }
 .image-modal.show { display: flex; align-items: center; justify-content: center; opacity: 1; }
 .modal-content { position: relative; width: calc(100vw - 80px); height: calc(100vh - 80px); display: flex; align-items: center; justify-content: center; }
-.expanded-image { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); }
+.expanded-image { max-width: 100%; max-height: 100%; width: auto; height: auto; aspect-ratio: 4 / 3; background: #fff; object-fit: contain; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); }
 .close-modal { position: fixed; top: 20px; right: 20px; color: white; font-size: 35px; font-weight: bold; cursor: pointer; z-index: 10001; background: rgba(0, 0, 0, 0.7); border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; transition: background-color 0.3s ease; }
 .close-modal:hover { background: rgba(0, 0, 0, 0.9); }
 .loading-container { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 200px; padding: 20px; }
@@ -66,7 +67,7 @@ body { font-family: sans-serif; }
 .startup-popup-close:hover { background: #005fc7; }
 .share-popup-overlay { position: fixed; inset: 0; z-index: 11000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, 0.55); }
 .share-popup { width: min(460px, 100%); padding: 24px; background: #fff; border-radius: 10px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3); box-sizing: border-box; }
-.share-popup h2 { margin: 0 0 16px; font-size: 22px; color: #333; }
+.share-popup h2 { margin: 0 0 16px; font-size: 50px; color: #333; }
 .share-popup-qr { display: block; width: min(240px, 100%); height: auto; margin: 0 auto 20px; }
 .share-popup-link-row { display: flex; gap: 8px; align-items: stretch; }
 .share-popup-link { min-width: 0; flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; color: #333; background: #f8f9fa; }
@@ -130,7 +131,7 @@ button.share-popup-copy:hover { background: #f8f9fa; color: #333; transform: non
     .prev-btn, .next-btn { width: 35px; height: 35px; font-size: 16px; }
     .prev-btn { left: 5px; }
     .next-btn { right: 5px; }
-    .close-modal { top: 50px; left: 8px; font-size: 30px; width: 40px; height: 40px; }
+    .close-modal { top: 70px; left: 15px; font-size: 30px; width: 40px; height: 40px; }
     .modal-content { width: calc(100vw - 40px); height: calc(100vh - 60px); }
     .loading-container { height: 150px; padding: 15px; }
     .loading-gif { width: 570px; height: 570px; margin-bottom: 10px; }
