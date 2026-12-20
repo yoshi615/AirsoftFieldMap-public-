@@ -119,7 +119,7 @@
         const link = document.createElement('input');
         link.type = 'text';
         link.className = 'share-popup-link';
-        link.value = 'https://AirsoftFieldMap-public-/';
+        link.value = 'https://yoshi615.github.io/AirsoftFieldMap-public-/';
         link.readOnly = true;
         link.setAttribute('aria-label', '共有リンク');
 
